@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Root fallback for branch-based static hosting (e.g. GitHub Pages serving the
+       repo root): forwards visitors to the app in ./public/ preserving any #/ route. -->
+  <script>
+    location.replace(
+      new URL('./public/' + (location.hash || ''), location.href).href
+    );
+  </script>
+  <meta http-equiv="refresh" content="0; url=./public/" />
+  <title>Brown's Family Cafe</title>
+</head>
+<body>
+  <p>Opening Brown's Family Cafe… If nothing happens,
+     <a href="./public/">tap here</a>.</p>
+</body>
+</html>

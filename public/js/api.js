@@ -46,9 +46,9 @@
   async function remoteRequest(path, { method = 'GET', body, headers = {}, adminPass, admin } = {}) {
     const finalHeaders = { ...headers };
     if (body !== undefined) finalHeaders['Content-Type'] = 'application/json';
-    if (token && !path.startsWith('/api/admin')) finalHeaders['Authorization'] = `Bearer ${token}`;
+    if (token && !path.startsWith('api/admin')) finalHeaders['Authorization'] = `Bearer ${token}`;
     const admCred = adminPass ?? admin ?? adminToken;
-    if (path.startsWith('/api/admin') && admCred)
+    if (path.startsWith('api/admin') && admCred)
       finalHeaders['x-admin-token'] = admCred;
 
     const res = await fetch(path, {
@@ -64,6 +64,7 @@
   async function request(path, opts = {}) {
     if (opts.adminPass !== undefined && opts.admin === undefined)
       opts = { ...opts, admin: opts.adminPass };
+    path = String(path).replace(/^\/+/, '');
     if (!mode) await detect();
     if (mode === 'remote') {
       try {

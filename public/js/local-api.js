@@ -393,7 +393,7 @@
   };
 
   function handle(method, path, body, opts = {}) {
-    const sub = path.replace(/^\/api\/?/, '');
+    const sub = path.replace(/^\/?api\/?/, '');
     let key = `${method} ${sub}`;
     let target = sub;
 

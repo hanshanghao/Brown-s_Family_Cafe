@@ -504,7 +504,9 @@ app.post('/api/admin/promos', (req, res) => {
 
 app.patch('/api/admin/promos/:id', (req, res) => {
   if (!adminOk(req)) throw new ApiError(401, 'Unauthorized.');
-  const p = db.prepare('SELECT * FROM promos WHERE id = ?').get(Number(req.params.id));
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) throw new ApiError(400, 'Invalid promotion id.');
+  const p = db.prepare('SELECT * FROM promos WHERE id = ?').get(id);
   if (!p) throw new ApiError(404, 'Promo not found.');
   if (p.is_welcome) throw new ApiError(400, 'The welcome offer cannot be modified.');
   const active = req.body?.active ? 1 : 0;
@@ -514,7 +516,9 @@ app.patch('/api/admin/promos/:id', (req, res) => {
 
 app.delete('/api/admin/promos/:id', (req, res) => {
   if (!adminOk(req)) throw new ApiError(401, 'Unauthorized.');
-  const p = db.prepare('SELECT * FROM promos WHERE id = ?').get(Number(req.params.id));
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) throw new ApiError(400, 'Invalid promotion id.');
+  const p = db.prepare('SELECT * FROM promos WHERE id = ?').get(id);
   if (!p) throw new ApiError(404, 'Promo not found.');
   if (p.is_welcome) throw new ApiError(400, 'The welcome offer cannot be deleted.');
   db.prepare('DELETE FROM redemptions WHERE promo_id = ?').run(p.id);
@@ -522,18 +526,22 @@ app.delete('/api/admin/promos/:id', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/qr.svg', async (req, res) => {
-  const target = req.query.to ? String(req.query.to) : SITE_URL + '/';
-  const svg = await QRCode.toString(target, {
-    type: 'svg',
-    margin: 1,
-    width: 512,
-    color: { dark: '#2b1a10', light: '#00000000' },
-    errorCorrectionLevel: 'M'
-  });
-  res.type('image/svg+xml');
-  res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.send(svg);
+app.get('/qr.svg', async (req, res, next) => {
+  try {
+    const target = req.query.to ? String(req.query.to) : SITE_URL + '/';
+    const svg = await QRCode.toString(target, {
+      type: 'svg',
+      margin: 1,
+      width: 512,
+      color: { dark: '#2b1a10', light: '#00000000' },
+      errorCorrectionLevel: 'M'
+    });
+    res.type('image/svg+xml');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(svg);
+  } catch (err) {
+    next(err);
+  }
 });
 
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
