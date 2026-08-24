@@ -1,0 +1,17 @@
+{
+  "name": "Brown's Family Cafe",
+  "short_name": "Brown's Cafe",
+  "description": "Scan, join, and order ahead at Brown's Family Cafe. New members get NT$100 off.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5eee2",
+  "theme_color": "#2b1a10",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%232b1a10'/%3E%3Ctext x='256' y='345' font-size='280' text-anchor='middle'%3E%E2%98%95%3C/text%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

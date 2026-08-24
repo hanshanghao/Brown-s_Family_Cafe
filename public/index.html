@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Brown's Family Cafe — Order Online</title>
+  <meta name="description" content="Scan, join, and order ahead at Brown's Family Cafe. New members get NT$100 off their first online order." />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f0e6" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171009" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='20' cy='16' r='9' fill='%23b98e63'/%3E%3Ccircle cx='44' cy='16' r='9' fill='%23b98e63'/%3E%3Crect x='8' y='14' width='48' height='44' rx='21' fill='%23b98e63'/%3E%3Cellipse cx='32' cy='42' rx='13' ry='9' fill='%23eed7b7'/%3E%3Cellipse cx='32' cy='37' rx='4.5' ry='3.5' fill='%23463122'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <svg class="brand-mark" aria-hidden="true"><use href="#char-brown"/></svg>
+      <span class="brand-text">
+        <strong>Brown's</strong>
+        <small>Family Cafe</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <span class="mode-badge" id="mode-badge" hidden></span>
+      <button class="icon-btn" id="btn-poster" title="Get the QR poster" aria-label="QR poster">▦</button>
+      <button class="cart-btn" id="btn-cart" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cart-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view" id="view-home"></section>
+    <section class="view" id="view-rewards" hidden></section>
+    <section class="view" id="view-orders" hidden></section>
+    <section class="view" id="view-account" hidden></section>
+    <section class="view" id="view-admin" hidden></section>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav">
+    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Menu</span></a>
+    <a href="#/rewards" data-nav="rewards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span>Rewards</span></a>
+    <a href="#/orders" data-nav="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Orders</span></a>
+    <a href="#/account" data-nav="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Account</span></a>
+  </nav>
+
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sheet" id="sheet-cart" role="dialog" aria-label="Your tray">
+    <div class="sheet-handle"></div>
+    <header class="sheet-head"><h2>Your Tray</h2><button class="icon-btn sheet-close" aria-label="Close">✕</button></header>
+    <div class="sheet-body" id="cart-body"></div>
+    <footer class="sheet-foot" id="cart-foot"></footer>
+  </aside>
+
+  <aside class="sheet" id="sheet-checkout" role="dialog" aria-label="Checkout">
+    <div class="sheet-handle"></div>
+    <header class="sheet-head"><h2>Checkout</h2><button class="icon-btn sheet-close" aria-label="Close">✕</button></header>
+    <div class="sheet-body" id="checkout-body"></div>
+    <footer class="sheet-foot" id="checkout-foot"></footer>
+  </aside>
+
+  <aside class="sheet" id="sheet-signup" role="dialog" aria-label="Join Brown's Family Cafe">
+    <div class="sheet-handle"></div>
+    <header class="sheet-head"><h2 id="signup-title">Join the Family</h2><button class="icon-btn sheet-close" aria-label="Close">✕</button></header>
+    <div class="sheet-body" id="signup-body"></div>
+  </aside>
+
+  <div class="modal" id="modal-item" role="dialog" aria-modal="true"><div class="modal-card" id="item-card"></div></div>
+  <div class="modal" id="modal-success" role="dialog" aria-modal="true"><div class="modal-card success-card" id="success-card"></div></div>
+
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="char-brown" viewBox="0 0 120 120">
+        <circle cx="30" cy="32" r="16" fill="#a9713f"/>
+        <circle cx="90" cy="32" r="16" fill="#a9713f"/>
+        <circle cx="30" cy="34" r="9" fill="#e5bd93"/>
+        <circle cx="90" cy="34" r="9" fill="#e5bd93"/>
+        <rect x="16" y="20" width="88" height="82" rx="38" fill="#b98e63"/>
+        <ellipse cx="60" cy="86" rx="26" ry="18" fill="#eed7b7"/>
+        <ellipse cx="60" cy="78" rx="9.5" ry="7" fill="#463122"/>
+        <path d="M60 85 q0 6 -6.5 7 M60 85 q0 6 6.5 7" stroke="#463122" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="40" cy="64" rx="5" ry="8.5" fill="#33241a"/>
+        <ellipse cx="80" cy="64" rx="5" ry="8.5" fill="#33241a"/>
+        <ellipse cx="28" cy="79" rx="7" ry="4.5" fill="#eda28d" opacity=".55"/>
+        <ellipse cx="92" cy="79" rx="7" ry="4.5" fill="#eda28d" opacity=".55"/>
+      </symbol>
+
+      <symbol id="char-conny" viewBox="0 0 120 120">
+        <g transform="rotate(-10 41.5 27)">
+          <rect x="34" y="4" width="15" height="46" rx="7.5" fill="#fdf6f1"/>
+          <rect x="37" y="10" width="9" height="34" rx="4.5" fill="#f7c6ce"/>
+        </g>
+        <g transform="rotate(10 78.5 27)">
+          <rect x="71" y="4" width="15" height="46" rx="7.5" fill="#fdf6f1"/>
+          <rect x="74" y="10" width="9" height="34" rx="4.5" fill="#f7c6ce"/>
+        </g>
+        <rect x="22" y="38" width="76" height="64" rx="31" fill="#fdf6f1"/>
+        <ellipse cx="44" cy="72" rx="4.8" ry="8" fill="#35261f"/>
+        <ellipse cx="76" cy="72" rx="4.8" ry="8" fill="#35261f"/>
+        <path d="M56.5 82 L63.5 82 L60 87 Z" fill="#ef93a6"/>
+        <path d="M60 87 q0 5 -5.5 6 M60 87 q0 5 5.5 6" stroke="#dd8497" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="33" cy="84" rx="6.5" ry="4" fill="#f5aab6" opacity=".65"/>
+        <ellipse cx="87" cy="84" rx="6.5" ry="4" fill="#f5aab6" opacity=".65"/>
+      </symbol>
+
+      <symbol id="char-sally" viewBox="0 0 120 120">
+        <path d="M58 18 C57 9 62 4 68 6" stroke="#d9a520" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="69" cy="5" r="3.2" fill="#d9a520"/>
+        <circle cx="60" cy="66" r="42" fill="#ffd23e"/>
+        <ellipse cx="44" cy="60" rx="5" ry="8" fill="#3c2c12"/>
+        <ellipse cx="76" cy="60" rx="5" ry="8" fill="#3c2c12"/>
+        <path d="M50 71 L70 71 L60 81 Z" fill="#f5a01d"/>
+        <path d="M54 77 h12 l-6 7 z" fill="#e08908"/>
+        <ellipse cx="34" cy="74" rx="7" ry="4.5" fill="#ffab61" opacity=".6"/>
+        <ellipse cx="86" cy="74" rx="7" ry="4.5" fill="#ffab61" opacity=".6"/>
+      </symbol>
+
+      <symbol id="char-leonard" viewBox="0 0 120 120">
+        <circle cx="36" cy="36" r="15" fill="#7cc45c"/>
+        <circle cx="84" cy="36" r="15" fill="#7cc45c"/>
+        <circle cx="36" cy="34" r="5.5" fill="#24371b"/>
+        <circle cx="84" cy="34" r="5.5" fill="#24371b"/>
+        <rect x="14" y="36" width="92" height="54" rx="27" fill="#7cc45c"/>
+        <path d="M42 74 Q60 88 78 74" stroke="#2c4519" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <circle cx="55" cy="62" r="2" fill="#2c4519"/>
+        <circle cx="65" cy="62" r="2" fill="#2c4519"/>
+        <ellipse cx="26" cy="70" rx="6.5" ry="4" fill="#ec9a90" opacity=".55"/>
+        <ellipse cx="94" cy="70" rx="6.5" ry="4" fill="#ec9a90" opacity=".55"/>
+      </symbol>
+
+      <symbol id="char-kitty" viewBox="0 0 120 120">
+        <path d="M22 46 L34 16 L52 36 Z" fill="#cdbcd0"/>
+        <path d="M29 41 L35 25 L45 34 Z" fill="#f3cbd6"/>
+        <path d="M98 46 L86 16 L68 36 Z" fill="#cdbcd0"/>
+        <path d="M91 41 L85 25 L75 34 Z" fill="#f3cbd6"/>
+        <rect x="16" y="32" width="88" height="66" rx="33" fill="#dccfdc"/>
+        <ellipse cx="43" cy="66" rx="4.8" ry="8" fill="#382833"/>
+        <ellipse cx="77" cy="66" rx="4.8" ry="8" fill="#382833"/>
+        <path d="M57 76 L63 76 L60 81 Z" fill="#b56f8c"/>
+        <path d="M60 81 q-3 5 -8 5 M60 81 q3 5 8 5" stroke="#b56f8c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <g stroke="#a08fa6" stroke-width="2.4" stroke-linecap="round">
+          <line x1="12" y1="66" x2="28" y2="68"/>
+          <line x1="12" y1="76" x2="28" y2="75"/>
+          <line x1="108" y1="66" x2="92" y2="68"/>
+          <line x1="108" y1="76" x2="92" y2="75"/>
+        </g>
+        <ellipse cx="30" cy="78" rx="6" ry="4" fill="#eeadb9" opacity=".6"/>
+        <ellipse cx="90" cy="78" rx="6" ry="4" fill="#eeadb9" opacity=".6"/>
+      </symbol>
+
+      <symbol id="pattern-tile" viewBox="0 0 260 260">
+        <g opacity=".07" fill="#8a5a3b" transform="translate(40,50)">
+          <circle cx="-11" cy="-16" r="6.5"/><circle cx="11" cy="-16" r="6.5"/><circle cx="0" cy="0" r="16"/>
+        </g>
+        <g opacity=".06" fill="#c2707f" transform="translate(185,38) rotate(8)">
+          <ellipse cx="-7" cy="-22" rx="4.5" ry="12"/><ellipse cx="7" cy="-22" rx="4.5" ry="12"/><circle cx="0" cy="0" r="14"/>
+        </g>
+        <g opacity=".07" fill="#c99a1f" transform="translate(105,160) rotate(-6)">
+          <path d="M-2 -14 Q-3 -21 3 -23" stroke="#c99a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="0" cy="0" r="13"/>
+        </g>
+        <g opacity=".055" fill="#55853f" transform="translate(215,195)">
+          <circle cx="-9" cy="-11" r="5.5"/><circle cx="9" cy="-11" r="5.5"/><ellipse cx="0" cy="3" rx="15" ry="11"/>
+        </g>
+        <g opacity=".05" fill="#7d6b8f" transform="translate(35,215) rotate(-8)">
+          <path d="M-19 -6 L-12 -22 L-3 -9 Z"/><path d="M19 -6 L12 -22 L3 -9 Z"/><circle cx="0" cy="0" r="13"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="./js/menu-seed.js"></script>
+  <script src="./js/qrcodegen.js"></script>
+  <script src="./js/local-api.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

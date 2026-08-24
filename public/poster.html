@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QR Poster · Brown's Family Cafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f0e6; --card: #fffdf8; --ink: #33261a; --ink-soft: #5d4d3d;
+    --muted: #97836e; --line: rgba(122,92,62,.18);
+    --brand: #8a4b1d; --brand-bright: #b46a32; --cream: #f8ecd8; --gold: #a97b16;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171009; --card: #2c2115; --ink: #f2e8da; --ink-soft: #cfbca6;
+      --muted: #9a8670; --line: rgba(255,228,195,.14); --brand: #dd9c57; --brand-bright: #b4713a; --gold: #e2b45f; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, 'PingFang TC', sans-serif;
+    background:
+      radial-gradient(900px 480px at 90% -100px, rgba(253,238,218,.9), transparent 60%),
+      radial-gradient(700px 400px at -100px 40%, rgba(244,226,203,.9), transparent 55%),
+      var(--bg);
+    color: var(--ink); min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: clamp(16px, 3vw, 40px);
+  }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 18px; }
+  .btn {
+    padding: 12px 22px; border-radius: 14px; font-weight: 800; font-size: 14px;
+    cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    box-shadow: 0 2px 10px rgba(58,39,22,.08);
+  }
+  .btn.primary { background: linear-gradient(145deg, var(--brand-bright), var(--brand)); color: #fff8ee; border: none; }
+
+  .poster {
+    width: min(94vw, 620px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(46,30,16,.18);
+    overflow: hidden;
+  }
+  .banner {
+    position: relative;
+    background: linear-gradient(150deg, #33231a, #1f150d);
+    color: #f8ecd8;
+    text-align: center;
+    padding: 34px 24px 26px;
+    overflow: hidden;
+  }
+  .banner::after {
+    content:''; position:absolute; inset:0;
+    background-image: radial-gradient(rgba(255,244,222,.09) 1px, transparent 1.4px);
+    background-size: 20px 20px;
+  }
+  .chars-row {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: flex-end; gap: 4px;
+    margin-bottom: -12px;
+  }
+  .chars-row svg { filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+  .char-main { width: 118px; height: 118px; animation: bob 5s ease-in-out infinite; }
+  .char-side { width: 74px; height: 74px; opacity: .95; }
+  .char-side:first-child { animation: bob 6s ease-in-out infinite 1s; }
+  .char-side:last-child { animation: bob 6s ease-in-out infinite 2s; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .banner h1 { font-family: 'Fraunces', serif; font-size: clamp(28px, 6vw, 40px); font-weight: 900; letter-spacing: -.01em; }
+  .banner p { font-size: 11px; font-weight: 800; letter-spacing: .32em; text-transform: uppercase; color: #cdbba4; margin-top: 6px; }
+
+  .content { text-align: center; padding: 30px 30px 34px; }
+  .offer-chip {
+    display: inline-block;
+    font-weight: 800; font-size: 15px;
+    color: var(--gold);
+    background: rgba(212,164,65,.14);
+    border: 1.5px dashed var(--gold);
+    border-radius: 999px;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+  }
+  .qr-frame {
+    display: inline-block;
+    background: #fff;
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: inset 0 0 0 1.5px #33261a22, 0 10px 26px rgba(46,30,16,.16);
+  }
+  .qr-frame svg { width: min(56vw, 240px); height: min(56vw, 240px); }
+  h2.scan { font-family: 'Fraunces', serif; font-size: 22px; margin-top: 22px; }
+  p.sub { color: var(--ink-soft); font-size: 14px; max-width: 40ch; margin: 8px auto 0; line-height: 1.5; }
+  .steps-mini { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top: 20px; }
+  .steps-mini span {
+    font-size: 12px; font-weight: 700; color: var(--ink-soft);
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 8px 14px; border-radius: 999px;
+  }
+  footer { margin-top: 22px; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .06em; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .poster { box-shadow: none; border-radius: 0; width: 100%; max-width: 100%; }
+    .char-main, .char-side { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="pf-brown">
+      <circle cx="100" cy="62" r="21" fill="#5a3a22"/>
+      <circle cx="100" cy="62" r="11" fill="#c98d5f"/>
+      <ellipse cx="100" cy="122" rx="52" ry="46" fill="#7a4e2d"/>
+      <ellipse cx="100" cy="132" rx="30" ry="26" fill="#c98d5f"/>
+      <circle cx="66" cy="152" r="15" fill="#7a4e2d"/><circle cx="134" cy="152" r="15" fill="#7a4e2d"/>
+      <circle cx="66" cy="152" r="7" fill="#c98d5f"/><circle cx="134" cy="152" r="7" fill="#c98d5f"/>
+      <circle cx="80" cy="106" r="5.5" fill="#2a1a0d"/><circle cx="120" cy="106" r="5.5" fill="#2a1a0d"/>
+      <circle cx="82" cy="104" r="1.8" fill="#fff"/><circle cx="122" cy="104" r="1.8" fill="#fff"/>
+      <path d="M93 121 q7 6 14 0" stroke="#2a1a0d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="115" rx="4.5" ry="3.2" fill="#2a1a0d"/>
+    </g>
+    <g id="pf-conny">
+      <ellipse cx="72" cy="70" rx="10" ry="26" fill="#f4ece2" transform="rotate(-14 72 70)"/>
+      <ellipse cx="128" cy="70" rx="10" ry="26" fill="#f4ece2" transform="rotate(14 128 70)"/>
+      <ellipse cx="100" cy="126" rx="50" ry="44" fill="#fdf8f0"/>
+      <ellipse cx="100" cy="136" rx="28" ry="24" fill="#f4ece2"/>
+      <circle cx="81" cy="110" r="5.5" fill="#2a2018"/><circle cx="119" cy="110" r="5.5" fill="#2a2018"/>
+      <path d="M93 124 q7 5 14 0" stroke="#2a2018" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="119" rx="3" ry="4" fill="#e8a2a2"/>
+    </g>
+    <g id="pf-sally">
+      <path d="M100 34 l7 16 -14 0 z" fill="#e8a13c"/>
+      <ellipse cx="100" cy="122" rx="48" ry="44" fill="#f6c445"/>
+      <circle cx="81" cy="108" r="5.5" fill="#2a2018"/><circle cx="119" cy="108" r="5.5" fill="#2a2018"/>
+      <path d="M92 122 q8 7 16 0" stroke="#2a2018" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <circle cx="68" cy="128" r="7" fill="#f0956c" opacity=".85"/><circle cx="132" cy="128" r="7" fill="#f0956c" opacity=".85"/>
+      <path d="M148 96 q16 -10 12 -28" stroke="#e8a13c" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="toolbar">
+  <button class="btn primary" onclick="window.print()">🖨 Print this poster</button>
+  <button class="btn" onclick="location.reload()">↻ Refresh code</button>
+</div>
+
+<div class="poster">
+  <div class="banner">
+    <div class="chars-row">
+      <svg class="char-side" viewBox="0 0 200 200"><use href="#pf-conny"/></svg>
+      <svg class="char-main" viewBox="0 0 200 200"><use href="#pf-brown"/></svg>
+      <svg class="char-side" viewBox="0 0 200 200"><use href="#pf-sally"/></svg>
+    </div>
+    <h1>Brown's Family Cafe</h1>
+    <p>Scan · Join · Enjoy</p>
+  </div>
+  <div class="content">
+    <span class="offer-chip">🎁 New members get NT$100 off</span>
+    <div class="qr-frame" id="qr-slot"></div>
+    <h2 class="scan">Scan with your phone camera</h2>
+    <p class="sub">Register with just your name &amp; phone number — your NT$100 welcome voucher lands instantly in your member wallet.</p>
+    <div class="steps-mini">
+      <span>📷 Scan</span><span>📝 Register</span><span>🎟️ Get NT$100</span><span>🛍️ Order online</span>
+    </div>
+    <footer id="poster-url">Brown's Family Cafe · Member QR</footer>
+  </div>
+</div>
+
+<script src="./js/qrcodegen.js"></script>
+<script>
+(() => {
+  const target = new URL('.', location.href).href;
+  document.getElementById('poster-url').textContent =
+    "Brown's Family Cafe · " + target;
+
+  const slot = document.getElementById('qr-slot');
+  try {
+    const qr = window.QRSelf.encodeText(target, { ecc: 'M' });
+    const m = 2;
+    slot.innerHTML =
+      `<svg viewBox="0 0 ${qr.size + m * 2} ${qr.size + m * 2}" shape-rendering="crispEdges" role="img" aria-label="Membership QR code">` +
+      `<rect width="${qr.size + m * 2}" height="${qr.size + m * 2}" fill="#ffffff"/>` +
+      `<path d="${qr.toSvgPath(m)}" fill="#241608"/></svg>`;
+  } catch (err) {
+    slot.innerHTML = '<p style="padding:40px;color:#b04a4a;font-weight:700">Could not build QR code.</p>';
+  }
+})();
+</script>
+</body>
+</html>
